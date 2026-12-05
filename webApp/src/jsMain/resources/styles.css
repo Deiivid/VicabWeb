@@ -1128,3 +1128,10 @@ p{text-wrap:pretty}
 .cp-social{margin-top:8px}
 .cp-social .soc{width:40px;height:40px}
 .cp-social .soc svg{width:20px;height:20px}
+
+/* Sellos de certificados (como en vicab.es) */
+.cert-badges{margin-top:22px}
+.cert-badges small{display:block;margin-bottom:10px;font:700 .72rem var(--head);letter-spacing:.14em;text-transform:uppercase;color:#8fb3c7}
+.cb-grid{display:grid;grid-template-columns:repeat(3,64px);gap:12px}
+.cb-grid img{width:64px;height:64px;border-radius:50%;transition:transform .3s var(--ease)}
+.cb-grid img:hover{transform:scale(1.1)}

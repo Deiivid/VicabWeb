@@ -8,6 +8,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import es.vicab.web.AppState
 import es.vicab.web.CERTIFICATIONS
+import es.vicab.web.CERT_BADGES
 import es.vicab.web.Company
 import es.vicab.web.Dom
 import es.vicab.web.FOOTER_COMPANY
@@ -37,6 +38,7 @@ import org.jetbrains.compose.web.dom.Li
 import org.jetbrains.compose.web.dom.Nav
 import org.jetbrains.compose.web.dom.P
 import org.jetbrains.compose.web.dom.Section
+import org.jetbrains.compose.web.dom.Small
 import org.jetbrains.compose.web.dom.Span
 import org.jetbrains.compose.web.dom.Text
 import org.jetbrains.compose.web.dom.Ul
@@ -68,6 +70,17 @@ fun SiteFooter() {
                     Span({ classes("f-logo") }) { Img("img/logo-web.png", "Vicab") }
                     P { Text(t("Distribución profesional de productos para el cuidado, la reparación y la decoración de la madera.")) }
                     Div({ classes("certs") }) { CERTIFICATIONS.forEach { Span { Text(it) } } }
+                    Div({ classes("cert-badges") }) {
+                        Small { Text(t("Certificados")) }
+                        Div({ classes("cb-grid") }) {
+                            CERT_BADGES.forEach { b ->
+                                Img(b.image, t(b.label)) {
+                                    attr("title", t(b.label)); attr("loading", "lazy")
+                                    attr("width", "64"); attr("height", "64")
+                                }
+                            }
+                        }
+                    }
                     SocialLinks("f-social")
                 }
                 Div {
