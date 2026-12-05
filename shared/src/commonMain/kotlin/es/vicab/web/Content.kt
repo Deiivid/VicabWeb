@@ -83,9 +83,8 @@ val BRANDS = listOf(
     Brand("img/marcas/borma.png", "Borma Wachs"),
     Brand("img/marcas/mps.png", "MPS"),
     Brand("img/marcas/famag.png", "Famag"),
-    Brand("img/marcas/pizzi.png", "Pizzi"),
     Brand("img/marcas/whale.png", "Whale Spray"),
-    Brand("img/marcas/ducasse.png", "Ducasse Industrial"),
+    Brand("img/marcas/smirdex.svg", "Smirdex"),
 )
 
 // ---------------------------------------------------------------- Cifras
@@ -155,15 +154,7 @@ val CATALOGS = listOf(
     Catalog("mps", "Sierras MPS", "MPS", DocKind.CATALOG, 6, 1_616, viewerTitle = "Sierras oscilobatientes"),
     Catalog("famag-bormax", "Bormax 2.0 · brocas", "Famag", DocKind.CATALOG, 148, 10_636, language = "DE"),
     Catalog("famag-calidades", "Clasificación de calidades", "Famag", DocKind.SHEET, 1, 1_576),
-    Catalog("ducasse-madera", "Catálogo técnico · Madera", "Ducasse Industrial", DocKind.CATALOG, 29, 9_892),
-    Catalog("ducasse-vidrio", "Catálogo técnico · Vidrio", "Ducasse Industrial", DocKind.CATALOG, 19, 6_192),
-    Catalog("ducasse-d-slide", "D-Slide 60 · puertas correderas", "Ducasse Industrial", DocKind.SHEET, 2, 2_520),
-    Catalog("pizzi-0162", "Encoladora manual de listones", "Pizzi", DocKind.SHEET, 4, 216),
-    Catalog("pizzi-1094", "Depósito neumático de cola y barniz", "Pizzi", DocKind.SHEET, 4, 200),
-    Catalog("pizzi-9033", "Encoladora de dos cabezales", "Pizzi", DocKind.SHEET, 4, 208),
-    Catalog("pizzi-9068", "Encoladora de listones", "Pizzi", DocKind.SHEET, 2, 52),
-    Catalog("pizzi-9068a", "Encoladora de cantos con alimentador", "Pizzi", DocKind.SHEET, 2, 92),
-    Catalog("pizzi-9810", "Depósito neumático para adhesivo de contacto", "Pizzi", DocKind.SHEET, 4, 180),
+    Catalog("smirdex", "Catálogo de abrasivos 2026", "Smirdex", DocKind.CATALOG, 108, 10_285, language = "EN"),
     Catalog("whale-spray", "Gama de sprays técnicos", "Whale Spray", DocKind.SHEET, 1, 168),
 )
 
@@ -254,13 +245,12 @@ data class PartnerBrand(
     val description: String,
 )
 
-// ⚑ Confirmar las descripciones de Pizzi, Whale Spray y Ducasse con Vicab.
+// ⚑ Confirmar las descripciones de Whale Spray y Smirdex con Vicab.
 val PARTNER_BRANDS = listOf(
     PartnerBrand("img/marcas/mps.png", "MPS", "Corte", "Sierras y hojas de sierra alemanas para el trabajo profesional de la madera."),
     PartnerBrand("img/marcas/famag.png", "Famag", "Perforación", "Brocas y fresas para madera fabricadas en Alemania desde 1865."),
-    PartnerBrand("img/marcas/pizzi.png", "Pizzi", "Maquinaria", "Encoladoras y maquinaria profesional para carpintería y trabajo de la madera."),
     PartnerBrand("img/marcas/whale.png", "Whale Spray", "Sprays técnicos", "Sprays técnicos para limpieza, lubricación y mantenimiento. Empresa certificada ISO 9001 e ISO 14001."),
-    PartnerBrand("img/marcas/ducasse.png", "Ducasse Industrial", "Herrajes", "Sistemas correderos y herrajes para puertas de madera y vidrio."),
+    PartnerBrand("img/marcas/smirdex.svg", "Smirdex", "Abrasivos", "Abrasivos profesionales para lijar, pulir y acabar la madera: discos, rollos, hojas y bandas."),
 )
 
 // ---------------------------------------------------------------- Vídeos
@@ -280,7 +270,6 @@ val VIDEOS = listOf(
     Video("u9uqJiRn8Bg", "Exterior", "Limpieza y aceite en borde de piscina"),
     Video("6t2cMnKIG3o", "Exterior", "Holzwachs Lasur: protección para exterior"),
     Video("fECi0vcMxag", "Exterior", "Aceite de teca para madera de exterior"),
-    Video("T9ur-rLJiIg", "Herrajes", "Ducasse: sistema corredero para puertas de vidrio"),
     Video("F90JKJFs97A", "Empresa", "Borma Wachs: así trabaja la marca", big = true),
 )
 

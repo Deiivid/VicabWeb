@@ -38,6 +38,6 @@ GitHub Pages: **https://deiivid.github.io/VicabWeb/**
 - Revisión de las traducciones por hablantes nativos.
 - Envío real del formulario: Formspree, Netlify Forms o similar (en `sections/Contact.kt`).
 - Fotos reales de antes y después: se cambian en `BEFORE_AFTER` (`shared/.../Content.kt`).
-- Confirmar las descripciones de Pizzi, Whale Spray y Ducasse.
+- Confirmar las descripciones de Whale Spray y Smirdex.
 - Textos legales: aviso legal, privacidad y cookies.
 - Las fotos de la portada vienen del collage antiguo y tienen poca resolución.
