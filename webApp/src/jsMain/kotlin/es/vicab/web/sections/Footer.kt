@@ -65,44 +65,31 @@ fun FinalCta() {
 fun SiteFooter() {
     Footer({ classes("footer") }) {
         Div({ classes("wrap") }) {
+            QualityBand()
             Div({ classes("f-grid") }) {
-                Div {
+                Div({ classes("f-brand") }) {
                     Span({ classes("f-logo") }) { Img("img/logo-web.png", "Vicab") }
                     P { Text(t("Distribución profesional de productos para el cuidado, la reparación y la decoración de la madera.")) }
-                    Div({ classes("certs") }) { CERTIFICATIONS.forEach { Span { Text(it) } } }
-                    Div({ classes("cert-badges") }) {
-                        Div({ classes("cb-head") }) {
-                            Small { Text(t("Certificados")) }
-                            Span { Text(t("Sellos de calidad de nuestros productos")) }
-                        }
-                        Div({ classes("cb-grid") }) {
-                            CERT_BADGES.forEach { b ->
-                                Span({ classes("cb"); attr("title", t(b.label)); attr("tabindex", "0") }) {
-                                    Img(b.image, t(b.label)) {
-                                        attr("loading", "lazy"); attr("width", "60"); attr("height", "60")
-                                    }
-                                    B { Text(t(b.short)) }
-                                }
-                            }
-                        }
+                    Div({ classes("f-follow") }) {
+                        Small({ classes("f-lbl") }) { Text(t("Síguenos")) }
+                        SocialLinks("f-social")
                     }
-                    SocialLinks("f-social")
                 }
-                Div {
+                Nav({ attr("aria-label", t("Productos")) }) {
                     H4 { Text(t("Productos")) }
                     Ul { FOOTER_PRODUCTS.forEach { Li { Link("#lineas") { Text(t(it)) } } } }
                 }
-                Div {
+                Nav({ attr("aria-label", "Vicab") }) {
                     H4 { Text("Vicab") }
                     Ul { FOOTER_COMPANY.forEach { l -> Li { Link(l.href, mode = l.mode) { Text(t(l.label)) } } } }
                 }
                 Div {
                     H4 { Text(t("Contacto")) }
-                    Ul {
-                        Li { PhoneLink { Text(Company.PHONE_DISPLAY) } }
-                        Li { A("mailto:${Company.EMAIL}") { Text(Company.EMAIL) } }
-                        Li { Text(t("L–V · 8:00–13:00 y 15:30–19:00")) }
-                        Li { Text(t("Barberà del Vallès (Barcelona)")) }
+                    Ul({ classes("f-contact") }) {
+                        Li { PhoneLink { Icon("phone"); Text(Company.PHONE_DISPLAY) } }
+                        Li { A("mailto:${Company.EMAIL}") { Icon("mail"); Text(Company.EMAIL) } }
+                        Li { Icon("clock"); Text(t("L–V · 8:00–13:00 y 15:30–19:00")) }
+                        Li { Icon("pin"); Text(t("Barberà del Vallès (Barcelona)")) }
                     }
                 }
             }
@@ -184,6 +171,31 @@ fun VideoLightbox() {
                     attr("allowfullscreen", "")
                     attr("title", t("Vídeo de demostración"))
                 })
+            }
+        }
+    }
+}
+
+/** Franja de calidad: homologaciones y sellos de producto, encima de las columnas del pie. */
+@Composable
+private fun QualityBand() {
+    Section({ classes("f-quality"); attr("aria-labelledby", "f-quality-h"); reveal() }) {
+        Div({ classes("fq-intro") }) {
+            Span({ classes("fq-eyebrow") }) { Text(t("Calidad certificada")) }
+            H2({ id("f-quality-h") }) { Text(t("Sellos que respaldan cada producto")) }
+            P { Text(t("Todo lo que distribuimos está homologado por laboratorios europeos y cumple las normas de seguridad más exigentes.")) }
+            Div({ classes("fq-certs") }) {
+                Small({ classes("f-lbl") }) { Text(t("Homologaciones")) }
+                Div({ classes("certs") }) { CERTIFICATIONS.forEach { Span { Text(it) } } }
+            }
+        }
+        Ul({ classes("fq-seals") }) {
+            CERT_BADGES.forEach { b ->
+                Li({ classes("seal") }) {
+                    Img(b.image, t(b.name)) { attr("loading", "lazy"); attr("width", "84"); attr("height", "84") }
+                    B { Text(t(b.name)) }
+                    Span { Text(t(b.description)) }
+                }
             }
         }
     }

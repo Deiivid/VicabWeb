@@ -391,16 +391,16 @@ val FOOTER_COMPANY = listOf(
 
 val CERTIFICATIONS = listOf("CATAS", "IBR", "EN71", "EAN")
 
-data class CertBadge(val key: String, val short: String, val label: String) {
+data class CertBadge(val key: String, val name: String, val description: String) {
     val image: String get() = "img/certificados/cert-$key.png"
 }
 
-/** Sellos de producto que muestra vicab.es en su pie. */
+/** Sellos de producto que muestra vicab.es. ⚑ Confirmar los textos con Vicab. */
 val CERT_BADGES = listOf(
-    CertBadge("colores", "Colores", "Amplia gama de colores"),
-    CertBadge("voc-free", "VOC free", "Sin COV (VOC free)"),
-    CertBadge("din", "DIN", "DIN 53160/1-2 y DIN 68861/1: resistente a saliva, sudor y uso en muebles"),
-    CertBadge("2k", "2K", "Bicomponente (2K)"),
-    CertBadge("3en1", "3 en 1", "3 en 1: tiñe, protege y decora"),
-    CertBadge("uv", "UV", "Protección UV"),
+    CertBadge("colores", "Colores", "Amplia gama de tonos y acabados"),
+    CertBadge("voc-free", "VOC free", "Sin compuestos orgánicos volátiles"),
+    CertBadge("din", "Normas DIN", "Resiste saliva, sudor y uso en muebles"),
+    CertBadge("2k", "Bicomponente 2K", "Máxima dureza y resistencia"),
+    CertBadge("3en1", "3 en 1", "Tiñe, protege y decora"),
+    CertBadge("uv", "Protección UV", "Frena el agrisado por el sol"),
 )
