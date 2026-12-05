@@ -1130,8 +1130,13 @@ p{text-wrap:pretty}
 .cp-social .soc svg{width:20px;height:20px}
 
 /* Sellos de certificados (como en vicab.es) */
-.cert-badges{margin-top:22px}
-.cert-badges small{display:block;margin-bottom:10px;font:700 .72rem var(--head);letter-spacing:.14em;text-transform:uppercase;color:#8fb3c7}
-.cb-grid{display:grid;grid-template-columns:repeat(3,64px);gap:12px}
-.cb-grid img{width:64px;height:64px;border-radius:50%;transition:transform .3s var(--ease)}
-.cb-grid img:hover{transform:scale(1.1)}
+.cert-badges{margin-top:24px;padding:18px 18px 16px;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);max-width:340px}
+.cb-head{display:flex;flex-direction:column;gap:3px;margin-bottom:14px}
+.cb-head small{font:700 .7rem var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--magenta)}
+.cb-head span{font-size:.82rem;color:#9fbccd}
+.cb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px}
+.cb{display:flex;flex-direction:column;align-items:center;gap:7px;cursor:default;outline:none}
+.cb img{width:60px;height:60px;border-radius:50%;box-shadow:0 8px 18px -8px rgba(0,0,0,.7);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.cb b{font:700 .7rem var(--head);letter-spacing:.04em;color:#cfe0ea;text-align:center}
+.cb:hover img,.cb:focus-visible img{transform:translateY(-4px) scale(1.06);box-shadow:0 14px 26px -10px rgba(224,48,138,.55)}
+.cb:focus-visible b{color:#fff}

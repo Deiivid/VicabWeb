@@ -143,8 +143,8 @@ data class Catalog(
 
 /** Todos los catálogos y fichas publicados en vicab.es. */
 val CATALOGS = listOf(
-    // Primero, a petición de Vicab. ⚑ Cambiar por la versión en español cuando la tengamos.
-    Catalog("smirdex", "Catálogo de abrasivos 2026", "Smirdex", DocKind.CATALOG, 108, 10_285, language = "EN"),
+    // Primero, a petición de Vicab (catálogo oficial en español de smirdex.gr)
+    Catalog("smirdex", "Catálogo de abrasivos 2026", "Smirdex", DocKind.CATALOG, 108, 10_181),
     Catalog("interior", "Línea Interior", "Borma Wachs", DocKind.CATALOG, 36, 15_788),
     Catalog("exterior", "Línea Exterior", "Borma Wachs", DocKind.CATALOG, 40, 17_180),
     Catalog("restauracion", "Restauración", "Borma Wachs", DocKind.CATALOG, 28, 8_132),
@@ -391,16 +391,16 @@ val FOOTER_COMPANY = listOf(
 
 val CERTIFICATIONS = listOf("CATAS", "IBR", "EN71", "EAN")
 
-data class CertBadge(val key: String, val label: String) {
+data class CertBadge(val key: String, val short: String, val label: String) {
     val image: String get() = "img/certificados/cert-$key.png"
 }
 
 /** Sellos de producto que muestra vicab.es en su pie. */
 val CERT_BADGES = listOf(
-    CertBadge("colores", "Amplia gama de colores"),
-    CertBadge("voc-free", "Sin COV (VOC free)"),
-    CertBadge("din", "DIN 53160/1-2 y DIN 68861/1: resistente a saliva, sudor y uso en muebles"),
-    CertBadge("2k", "Bicomponente (2K)"),
-    CertBadge("3en1", "3 en 1: tiñe, protege y decora"),
-    CertBadge("uv", "Protección UV"),
+    CertBadge("colores", "Colores", "Amplia gama de colores"),
+    CertBadge("voc-free", "VOC free", "Sin COV (VOC free)"),
+    CertBadge("din", "DIN", "DIN 53160/1-2 y DIN 68861/1: resistente a saliva, sudor y uso en muebles"),
+    CertBadge("2k", "2K", "Bicomponente (2K)"),
+    CertBadge("3en1", "3 en 1", "3 en 1: tiñe, protege y decora"),
+    CertBadge("uv", "UV", "Protección UV"),
 )

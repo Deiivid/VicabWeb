@@ -71,12 +71,17 @@ fun SiteFooter() {
                     P { Text(t("Distribución profesional de productos para el cuidado, la reparación y la decoración de la madera.")) }
                     Div({ classes("certs") }) { CERTIFICATIONS.forEach { Span { Text(it) } } }
                     Div({ classes("cert-badges") }) {
-                        Small { Text(t("Certificados")) }
+                        Div({ classes("cb-head") }) {
+                            Small { Text(t("Certificados")) }
+                            Span { Text(t("Sellos de calidad de nuestros productos")) }
+                        }
                         Div({ classes("cb-grid") }) {
                             CERT_BADGES.forEach { b ->
-                                Img(b.image, t(b.label)) {
-                                    attr("title", t(b.label)); attr("loading", "lazy")
-                                    attr("width", "64"); attr("height", "64")
+                                Span({ classes("cb"); attr("title", t(b.label)); attr("tabindex", "0") }) {
+                                    Img(b.image, t(b.label)) {
+                                        attr("loading", "lazy"); attr("width", "60"); attr("height", "60")
+                                    }
+                                    B { Text(t(b.short)) }
                                 }
                             }
                         }
